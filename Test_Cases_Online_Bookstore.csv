@@ -1,0 +1,95 @@
+Test Case ID,Test Suite,Related Requirement,Test Scenario,Test Steps,Expected Result,Priority,Test Type,Status,Defect Notes
+TC_001,User Registration,FR-01,"Register with valid name, email, and password","1. Navigate to the Registration page.
+2. Enter a valid name, a unique email address, and a valid password.
+3. Click 'Register'.",A new account is created successfully and the user is redirected to their account dashboard.,High,Smoke,Passed,
+TC_002,User Registration,FR-01,Register with an already-registered email,"1. Navigate to the Registration page.
+2. Enter a name, an email that already has an account, and a valid password.
+3. Click 'Register'.",The system rejects the registration and displays an error stating the email is already in use.,High,Negative,Failed,System does not display the expected 'email already in use' error message when registering with an existing email; registration form allows resubmission without clear validation feedback.
+TC_003,User Registration,FR-01,Register with an invalid email format,"1. Navigate to the Registration page.
+2. Enter a valid name, an incorrectly formatted email (e.g., 'user@@test'), and a valid password.
+3. Click 'Register'.",The system displays a validation error and does not create the account.,Medium,Negative,Passed,
+TC_004,User Registration,FR-01,Register with a weak/invalid password,"1. Navigate to the Registration page.
+2. Enter a valid name and email.
+3. Enter a password that does not meet minimum requirements (e.g., too short).
+4. Click 'Register'.",The system displays a password validation error and does not create the account.,Medium,Negative,Passed,
+TC_005,User Registration,FR-01,Register with empty mandatory fields,"1. Navigate to the Registration page.
+2. Leave name, email, and password fields blank.
+3. Click 'Register'.",The system displays required-field validation errors and does not submit the form.,Medium,Negative,Passed,
+TC_006,Login & Authentication,FR-02,Log in with valid credentials,"1. Navigate to the Login page.
+2. Enter a registered email and correct password.
+3. Click 'Login'.",The user is authenticated successfully and gains access to their account.,High,Smoke,Passed,
+TC_007,Login & Authentication,FR-02,Log in with an incorrect password,"1. Navigate to the Login page.
+2. Enter a registered email with an incorrect password.
+3. Click 'Login'.",The system displays an error message and does not grant account access.,High,Negative,Passed,
+TC_008,Login & Authentication,FR-02,Log in with an unregistered email,"1. Navigate to the Login page.
+2. Enter an email that has no associated account, with any password.
+3. Click 'Login'.",The system displays an appropriate error message and does not grant access.,Medium,Negative,Passed,
+TC_009,Login & Authentication,FR-02,Log in with empty email and password fields,"1. Navigate to the Login page.
+2. Leave email and password fields blank.
+3. Click 'Login'.",The system displays required-field validation errors and does not submit the login attempt.,Low,Negative,Passed,
+TC_010,Browse Book Catalog,FR-03,Browse books by category,"1. Navigate to the homepage.
+2. Select a book category from the navigation/menu.",The system displays a list of books belonging to the selected category.,High,Smoke,Passed,
+TC_011,Browse Book Catalog,FR-03,Browse books by genre,"1. Navigate to the homepage.
+2. Select a genre filter or link.",The system displays books matching the selected genre.,Medium,Regression,Passed,
+TC_012,Browse Book Catalog,FR-03,Browse new arrivals,"1. Navigate to the homepage.
+2. Select the 'New Arrivals' section.",The system displays recently added books in the catalog.,Medium,Regression,Passed,
+TC_013,Browse Book Catalog,FR-03,Browse a category with no available books,1. Navigate to a category known to have no books currently listed.,The system displays an appropriate empty-state message instead of an error or blank page.,Low,Negative,Passed,
+TC_014,Search Books,FR-04,Search for a book by title,"1. Navigate to the homepage.
+2. Enter a valid book title in the search bar.
+3. Submit the search.",The system displays relevant search results matching the entered title.,High,Smoke,Passed,
+TC_015,Search Books,FR-04,Search for a book by author name,"1. Navigate to the homepage.
+2. Enter a valid author name in the search bar.
+3. Submit the search.",The system displays books written by the specified author.,Medium,Regression,Passed,
+TC_016,Search Books,FR-04,Search for books by category keyword,"1. Navigate to the homepage.
+2. Enter a category keyword in the search bar.
+3. Submit the search.",The system displays books matching the category keyword.,Medium,Regression,Passed,
+TC_017,Search Books,FR-04,Search with a term that matches no books,"1. Navigate to the homepage.
+2. Enter a search term that does not match any book (e.g., 'zzxxqq123').
+3. Submit the search.",The system displays a 'no results found' message rather than an error.,Medium,Negative,Passed,
+TC_018,Search Books,FR-04,Search using special characters or invalid input,"1. Navigate to the homepage.
+2. Enter special characters (e.g., '%$#@!') into the search bar.
+3. Submit the search.","The system handles the input gracefully, showing no results or a validation message without errors or crashes.",Low,Automation Candidate,Failed,Search with special characters returns a generic server error instead of a graceful 'no results found' message or validation prompt.
+TC_019,View Book Details,FR-05,View details of an available (in-stock) book,"1. Search for or browse to an in-stock book.
+2. Click on the book to open its details page.","The system displays the book's title, author, price, description, and 'in stock' availability, with an active 'Add to Cart' button.",High,Smoke,Passed,
+TC_020,View Book Details,FR-05,View details of an out-of-stock book,"1. Search for or browse to a book that is currently out of stock.
+2. Click on the book to open its details page.",The system displays an 'Out of Stock' indicator and the 'Add to Cart' button is disabled.,High,Negative,Passed,
+TC_021,View Book Details,FR-05,Verify completeness of book detail information,"1. Open the details page for any book.
+2. Review the displayed fields.","The page displays price, description, author, and stock availability accurately and completely.",Medium,Regression,Passed,
+TC_022,Cart Management,FR-06,Add a single book to the cart,"1. Open the details page of an in-stock book.
+2. Click 'Add to Cart'.","The book is added to the cart, the cart item count updates, and the cart total reflects the book's price.",High,Smoke,Passed,
+TC_023,Cart Management,FR-06,Add multiple books to the cart,"1. Add a first in-stock book to the cart.
+2. Navigate to a second in-stock book and add it to the cart as well.","Both books appear in the cart, the item count reflects two items, and the cart total is the sum of both prices.",Medium,Regression,Passed,
+TC_024,Cart Management,FR-07,Update the quantity of an item in the cart,"1. Add a book to the cart.
+2. Open the cart and increase its quantity.",The cart reflects the updated quantity and the cart total recalculates accordingly.,Medium,Regression,Passed,
+TC_025,Cart Management,FR-07,Remove a book from the cart,"1. Add a book to the cart.
+2. Open the cart and click 'Remove' on that item.",The item is removed from the cart and the cart total updates to exclude its price.,High,Smoke,Passed,
+TC_026,Cart Management,FR-06/FR-07,Verify cart total recalculates correctly after add/remove actions,"1. Add two different books to the cart.
+2. Remove one book.
+3. Update the quantity of the remaining book.","The cart total is accurate after each individual action (add, remove, update quantity).",High,Automation Candidate,Passed,
+TC_027,Cart Management,FR-06,Attempt to add an out-of-stock book to the cart,"1. Open the details page of an out-of-stock book.
+2. Attempt to click 'Add to Cart'.",The 'Add to Cart' button is disabled/unavailable and the book cannot be added to the cart.,Medium,Negative,Passed,
+TC_028,Checkout & Payment,FR-08,Complete checkout with valid shipping and payment details,"1. Add one or more books to the cart.
+2. Proceed to checkout.
+3. Enter valid shipping details and valid payment information.
+4. Submit the order.",The payment is processed successfully and an order confirmation is displayed.,High,Smoke,Passed,
+TC_029,Checkout & Payment,FR-08,Attempt checkout with missing or invalid shipping details,"1. Add a book to the cart and proceed to checkout.
+2. Leave required shipping fields blank or enter invalid data.
+3. Attempt to submit the order.",The system displays validation errors and does not proceed to payment.,Medium,Negative,Passed,
+TC_030,Checkout & Payment,FR-08,Attempt checkout with invalid payment details,"1. Add a book to the cart and proceed to checkout.
+2. Enter valid shipping details but invalid payment information (e.g., invalid card number).
+3. Attempt to submit the order.","The system rejects the payment, displays an appropriate error, and does not complete the order.",High,Negative,Blocked,"Payment gateway sandbox environment is currently unavailable/unreachable, preventing verification of invalid payment scenarios."
+TC_031,Checkout & Payment,FR-08,Attempt to checkout with an empty cart,"1. Ensure the cart is empty.
+2. Attempt to proceed directly to checkout.",The system prevents checkout and displays a message indicating the cart is empty.,Low,Negative,Passed,
+TC_032,Order Confirmation,FR-09,Verify order confirmation after a successful purchase,"1. Complete a valid checkout with items in the cart.
+2. Observe the confirmation page.",The system displays an order confirmation page including a unique order number.,High,Smoke,Passed,
+TC_033,Order Confirmation,FR-09,Verify order confirmation details match the purchased items,"1. Complete a checkout with two specific books in the cart.
+2. Review the order confirmation details.","The confirmation page accurately lists the purchased books, quantities, and the correct order total.",Medium,Regression,Passed,
+TC_034,Order Confirmation,FR-09 / User Story 10,View past orders in order history,"1. Log in as a returning customer with at least one completed order.
+2. Navigate to the 'Order History' section of the account.",Previously placed orders are listed with accurate order numbers and details.,Medium,Regression,Passed,
+TC_035,Non-Functional,NFR-01,Verify catalog and search pages load within 3 seconds,"1. Under normal network conditions, navigate to the book catalog page.
+2. Perform a search query.
+3. Measure page load time for both.",Both the catalog page and search results load within 3 seconds.,Medium,Automation Candidate,Passed,
+TC_036,Non-Functional,NFR-02,Verify password is masked and not stored/displayed in plain text,"1. On the login/registration page, type a password into the password field.
+2. Observe the field's display behavior.",The password is masked (shown as dots/asterisks) on screen; plain-text storage cannot be verified directly by a manual tester but the UI must never expose the password value.,Medium,Regression,Passed,
+TC_037,Non-Functional,NFR-04,Verify basic keyboard navigation and readable contrast on key pages,"1. On the homepage, login page, and checkout page, navigate using only the Tab and Enter keys.
+2. Visually inspect text/background contrast.","All key interactive elements (fields, buttons, links) are reachable and operable via keyboard, and text remains readable against its background.",Low,Regression,Passed,
